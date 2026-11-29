@@ -1,0 +1,139 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    font-family: 'Roboto Mono', monospace;
+
+    color: white;   
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+
+    background-color: #373a3f;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h1{
+    color: #F6F6F6;
+    text-align: center;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #282A2E;
+    border: 1px solid #47494d;
+    
+    border-radius: 7px;
+    padding: 20px;
+
+    width: 400px;
+}
+form p{
+    color: rgb(240, 240, 240);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+form input{
+    width: 100%;
+    padding: 10px;
+    outline: none;
+
+    background-color: #3a3d42;
+    border: 2px solid #515355;
+    border-radius: 7px;
+}
+
+form input:focus{
+    border: 2px solid #3895ff;
+
+}
+
+
+form button{
+    width: 100%;
+    padding: 10px;
+    outline: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    margin-top: 5px;
+    border: none;
+    
+    background-color: #0077ff;
+    border-bottom: 3px solid #005cc5;
+    border-top: 3px solid #258afd;
+
+    transition: all .2s;
+}
+form button:hover{
+    background-color: #0068df;
+    border-bottom: 3px solid #004faa;
+    border-top: 3px solid #1875df;
+    color: rgb(238, 238, 238);
+}
+
+.error{
+    color: red;
+}
+
+.diferente{
+    color: yellow;
+}
+.igual{
+    color: rgb(0, 132, 255);
+}
+.sucesso{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 380px;
+    font-size: 12px;
+}
+.sucesso p {
+    color: rgb(70, 255, 116);
+    
+}
+
+.sucesso a{
+    width: 100%;
+
+    background-color: #218a21;
+    border-bottom: 3px solid #1d791d;
+    border-top: 3px solid #269b26;
+    border-radius: 3px;
+
+    text-align: center;
+    padding: 5px;
+    font-size: 14px;
+    
+    transition: all .2s;
+}
+
+.sucesso a:hover{
+    background-color: #1c791c;
+    border-bottom: 3px solid #196819;
+    border-top: 3px solid #1e861e;
+}

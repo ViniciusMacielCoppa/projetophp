@@ -27,11 +27,19 @@
 
             if($amz && password_verify($senha, $amz['user_senha'])){
 
-                // NECESSÁRIO CRIAR PAGINA DE CRIAÇÃO DE SENHA NOVA E DEPOIS REDIRECIONAR PRA PAGINA DE LOGIN DNV
-                // if($senha === '123456' AND $amz['user_ativo'] == 1){
-                //     header("location: trocarsenha.php");
-                //     exit();
-                // }
+                // SE A SENHA FOR IGUAL A 123456 ELE MANDA PRA TELA PRA TROCAR A SENHA POR UMA NOVA
+                // A VALIDAÇÃO LA É SE EXISTE A SESSION FANTASMA E TEM TRUE NA TROCA DE SENHA
+                // PEGA O ID DO USUARIO TBM PRA PODER ALTERAR NO BANCO DE DADOS
+                if($senha === '123456' AND $amz['user_ativo'] == 1){
+                    $_SESSION['fantasma'] = [
+                        'trocar_senha' => true,
+                        'id' => $amz['user_id']
+                    ];
+                    header("location: trocar_senha.php");
+                    exit();
+                }
+                // O UNSET É PRA DESTRUIR A SESSION DA TROCA DE SENHA, DEPOIS QUE O USUARIO TROCAR A SENHA, ELA NÃO PODER VOLTAR PRA PAGINA
+                unset($_SESSION['trocar_senha']);
 
                 if($amz['user_ativo'] == 1){
 
