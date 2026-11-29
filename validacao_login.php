@@ -27,7 +27,7 @@
 
             if($amz && password_verify($senha, $amz['user_senha'])){
 
-                // SE A SENHA FOR IGUAL A 123456 ELE MANDA PRA TELA PRA TROCAR A SENHA POR UMA NOVA
+                // SE A SENHA FOR IGUAL A 123456 ELE MANDA PRA TELA PRA TROCAR A SENHA E POR UMA NOVA
                 // A VALIDAÇÃO LA É SE EXISTE A SESSION FANTASMA E TEM TRUE NA TROCA DE SENHA
                 // PEGA O ID DO USUARIO TBM PRA PODER ALTERAR NO BANCO DE DADOS
                 if($senha === '123456' AND $amz['user_ativo'] == 1){
