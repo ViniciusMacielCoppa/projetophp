@@ -1,19 +1,19 @@
 <?php 
     session_start();
     
-    // if(!$_SESSION['usuario']['autenticado']){
-    //     header("location: login.php");
-    //     exit();
-    // }
+    if(!$_SESSION['usuario']['autenticado']){
+        header("location: login.php");
+        exit();
+    }
     require 'conexao.php';
 
     $nomeLogado = trim($_SESSION['usuario']['nome']);
     $idLogado = trim($_SESSION['usuario']['id']);
 
-    // if(empty($nomeLogado) || empty($idLogado)){
-    //     header("location: login.php");
-    //     exit();
-    // }
+    if(empty($nomeLogado) || empty($idLogado)){
+        header("location: login.php");
+        exit();
+    }
 ?>
 
 <!DOCTYPE html>
@@ -52,16 +52,44 @@
         <div id="divmain">
             <h1>Notícias / Criar</h1>
             <div id="container">
-                <form action="">
+                <form action="painelCriarNoticia.php" method="POST">
                     <input type="text" name="titulo_noticia" class="padraostyle" placeholder="Título">
                     <input type="text" name="descricao_noticia" class="padraostyle" placeholder="Descrição">
-                    <textarea name="" id="" name="corpo_noticia" class="padraostyle" placeholder="Corpo da notícia"></textarea>
+                    <textarea name="corpo_noticia" class="padraostyle" placeholder="Corpo da notícia"></textarea>
                     <input type="text" name="imagem_noticia" class="padraostyle" placeholder="Link imagem">
+                    <input readonly type='hidden' name='id_user' value="<?= $idLogado ?>">
                     <button type="submit" name="publicar">Publicar</button>
                 </form>
             </div>
         </div>
     </main>
+
+    <?php 
+        if(isset($_POST['publicar'])){
+            $titulo = trim($_POST['titulo_noticia']);
+            $descricao = trim($_POST['descricao_noticia']);
+            $corpo = trim($_POST['corpo_noticia']);
+            $imagem = trim($_POST['imagem_noticia']);
+            $id = $_POST['id_user'];
+
+            if(!(empty($titulo) || empty($descricao) || empty($corpo) || empty($imagem))){
+                $sql = "INSERT INTO noticias (titulo, descricao, corpo, id_user, topstory, data) VALUES (?, ?, ?, ?, ?, now())";
+
+                $stmt = mysqli_prepare($conexao, $sql);
+                mysqli_stmt_bind_param($stmt, "sssis", $titulo, $descricao, $corpo, $id, $imagem);
+
+                if(mysqli_stmt_execute($stmt)){
+                    echo "<script>
+                        alert('Noticia Criada');
+                    </script>";
+                }
+            }else{
+                    echo "<script>
+                        alert('Preencha todos os campos para criar uma notícia!');
+                    </script>";
+            }
+        }
+    ?>
 
 </body>
 </html>

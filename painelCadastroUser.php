@@ -81,7 +81,6 @@
                 mysqli_stmt_bind_param($stmt, "sss", $nome, $senha_hash, $status);
                 mysqli_stmt_execute($stmt);
                 
-                mysqli_close($conexao);
                 echo "<script>
                     alert('Usuário Cadastrado');
                 </script>";
