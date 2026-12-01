@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: senha_root_segura
+      MYSQL_DATABASE: teste
+      MYSQL_USER: docker
+      MYSQL_PASSWORD: "foo"
+    ports:
+      - "3306:3306"
