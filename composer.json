@@ -1,9 +1,10 @@
 {
-    "name": "yiisoft/validator",
-    "description": "composer require yiisoft/validator",
+    "name": "viniciuscoppa/fansite",
+    "type": "project",
+    "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Yiisoft\\Validator\\": "src/"
+            "Viniciuscoppa\\Fansite\\": "src/"
         }
     },
     "authors": [
@@ -12,5 +13,7 @@
             "email": "viniciuscoppa@gmail.com"
         }
     ],
-    "require": {}
+    "require": {
+        "yiisoft/validator": "^2.6"
+    }
 }
