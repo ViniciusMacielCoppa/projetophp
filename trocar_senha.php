@@ -34,7 +34,6 @@
     </main>
 
 <?php 
-
     if(isset($_POST['changepassword'])){
         $nova_senha1 = trim($_POST['newpassword1']);
         $nova_senha2 = trim($_POST['newpassword2']);
@@ -71,11 +70,6 @@
 
         }
     }
-
-
-
-    
-
 ?>
 
 </body>
