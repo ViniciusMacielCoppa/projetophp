@@ -162,3 +162,18 @@ ul li > a:first-child{
     border-radius: 7px;
     border: 2px solid #333539;
 }
+
+
+.error-span {
+    display: inline-block;
+    padding: 4px 8px;
+    color: rgb(255, 133, 133);
+    font-weight: 500;
+}
+
+.success-span {
+    display: inline-block;
+    padding: 4px 8px;
+    color: rgb(140, 211, 129);
+    font-weight: 500;
+}
