@@ -58,7 +58,7 @@
                     <textarea name="corpo_noticia" class="padraostyle" placeholder="Corpo da notícia"></textarea>
                     <input type="text" name="imagem_noticia" class="padraostyle" placeholder="Link imagem">
                     <input readonly type='hidden' name='id_user' value="<?= $idLogado ?>">
-                    <button type="submit" name="publicar">Publicar</button>
+                    <button type="submit" name="publicar" id="btnpublicar">Publicar</button>
                 </form>
             </div>
         </div>

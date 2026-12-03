@@ -54,8 +54,8 @@
                         $_SESSION['usuario']['permissoes'] = [
                             //por as permições de CEO
                             'criar usuario' => true,
-                            'apagar noticias' => true,
-                            'criar noticias' => true,
+                            'gerenciar noticias' => true,
+                            'deletar noticias' => true,
                             'gerenciar usuarios' => true,
                             'deletar user' => true
                         ];
@@ -64,8 +64,8 @@
                         $_SESSION['usuario']['permissoes'] = [
                             //por as permições de JORNALISTA
                             'criar usuario' => false,
-                            'apagar noticias' => true,
-                            'criar noticias' => true,
+                            'gerenciar noticias' => true,
+                            'deletar noticias' => false,
                             'gerenciar usuarios' => false,
                             'deletar user' => false
                         ];
@@ -74,8 +74,8 @@
                         $_SESSION['usuario']['permissoes'] = [
                             //por as permições de STAFF
                             'criar usuario' => false,
-                            'apagar noticias' => true,
-                            'criar noticias' => true,
+                            'gerenciar noticias' => true,
+                            'deletar noticias' => true,
                             'gerenciar usuarios' => true,
                             'deletar user' => false
                         ];
@@ -83,7 +83,8 @@
                     else{
                         $_SESSION['usuario']['permissoes'] = [
                         'criar usuario' => false,
-                        'apagar noticias' => false,
+                        'gerenciar noticias' => false,
+                        'deletar noticias' => false,
                         'criar noticias' => false,
                         'gerenciar usuarios' => false,
                         'deletar user' => false

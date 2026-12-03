@@ -50,7 +50,7 @@
         </nav>
 
         <div id="divmain">
-            <h1>Usuários</h1>
+            <h1>Notícias</h1>
             
             <div id="container">
                 <div id="containerForms">
@@ -79,24 +79,40 @@
                             $resultado = mysqli_stmt_get_result($stmt);
                             $linhas = mysqli_num_rows($resultado);
 
+                            echo "<div id='table'>";
+                            echo    "<div id='headertable'>";
+                            echo        "<h3>Título</h3>";
+                            echo        "<h3>Autor</h3>";
+                            echo        "<h3>Data de publicação</h3>";
+                            echo        "<h3>Administrar</h3>";
+                            echo    "</div>";
+                            echo "<div class='tablelistra'></div>";
+                            echo    "<div id='bodytable'>";
                             
                             for($i=0; $i<$linhas; $i++){
                                 $amz = mysqli_fetch_array($resultado);
-
-                                echo $amz['titulo'];
-                                echo $amz['user_name'];
-                                echo $amz['data'];
-                                echo $amz['user_id'];
-                                echo "<br>";
-                            }
+                                
+                                echo    "<div id='listtable'>";
+                                echo        "<p>".$amz['titulo']."</p>";
+                                echo        "<p>".$amz['user_name']."</p>";
+                                echo        "<p>".$amz['data']."</p>";
+                                if($_SESSION['usuario']['permissoes']['gerenciar noticias']){
+                                    echo "<form action='gerenciarNoticias.php' method='POST'>";
+                                    echo "<button type='submit' name='enviar' id='buttonEdit'><i class='fa-solid fa-gear'></i></button>";
+                                    echo "<input readonly type='hidden' name='noticia_id' value='".$amz['id']."'>";
+                                    echo "</form>";
+                                }
+                                echo    "</div>";
+                                echo "<div class='tablelistra'></div>";
+                                }
+                            echo    "</div>";
+                            echo"</div>";
                         ?>
                 </div>
 
             </div>
         </div>
     </main>
-
-
 
 </body>
 </html>
