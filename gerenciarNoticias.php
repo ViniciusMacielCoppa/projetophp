@@ -67,7 +67,7 @@
                     
                 ?>
 
-                <form action="painelCriarNoticia.php" method="POST">
+                <form action="noticia_mudancas.php" method="POST">
                     <input type="text" name="change_titulo" class="padraostyle" value="<?= $amz['titulo'] ?>" placeholder="Título: <?= $amz['titulo'] ?>">
                     <input type="text" name="change_descricao" class="padraostyle" value="<?= $amz['descricao'] ?>" placeholder="Descrição: <?= $amz['descricao'] ?>">
                     <textarea name="change_corpo" class="padraostyle" placeholder="Corpo: <?= $amz['corpo'] ?>"><?= $amz['corpo'] ?></textarea>
