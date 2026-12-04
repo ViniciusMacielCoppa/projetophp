@@ -63,51 +63,51 @@
                 <div class="listra"></div>
 
                 <div id="listaNoticias">
-                        <?php 
-                            if(isset($_POST['pesquisa'])){
-                                $busca = $_POST['pesquisa'];
-                            }else{
-                                $busca = '';
+                    <?php 
+                        if(isset($_POST['pesquisa'])){
+                            $busca = $_POST['pesquisa'];
+                        }else{
+                            $busca = '';
+                        }
+
+                        $sql = "SELECT *, DATE_FORMAT(noticias.data, '%d/%m/%y') AS 'data' FROM noticias INNER JOIN usuarios ON usuarios.user_id = noticias.id_user WHERE noticias.titulo LIKE ? OR usuarios.user_name LIKE ? OR noticias.data LIKE ? ORDER BY noticias.id DESC";
+
+                        $busca_sql = "%$busca%";
+                        $stmt = mysqli_prepare($conexao, $sql);
+                        mysqli_stmt_bind_param($stmt, "sss", $busca_sql, $busca_sql, $busca_sql);
+                        mysqli_stmt_execute($stmt);
+                        $resultado = mysqli_stmt_get_result($stmt);
+                        $linhas = mysqli_num_rows($resultado);
+
+                        echo "<div id='table'>";
+                        echo    "<div id='headertable'>";
+                        echo        "<h3>Título</h3>";
+                        echo        "<h3>Autor</h3>";
+                        echo        "<h3>Data de publicação</h3>";
+                        echo        "<h3>Administrar</h3>";
+                        echo    "</div>";
+                        echo "<div class='tablelistra'></div>";
+                        echo    "<div id='bodytable'>";
+                        
+                        for($i=0; $i<$linhas; $i++){
+                            $amz = mysqli_fetch_array($resultado);
+                            
+                            echo    "<div id='listtable'>";
+                            echo        "<p>".$amz['titulo']."</p>";
+                            echo        "<p>".$amz['user_name']."</p>";
+                            echo        "<p>".$amz['data']."</p>";
+                            if($_SESSION['usuario']['permissoes']['gerenciar noticias']){
+                                echo "<form action='gerenciarNoticias.php' method='POST'>";
+                                echo "<button type='submit' name='enviar' id='buttonEdit'><i class='fa-solid fa-gear'></i></button>";
+                                echo "<input readonly type='hidden' name='noticia_id' value='".$amz['id']."'>";
+                                echo "</form>";
                             }
-
-                            $sql = "SELECT *, DATE_FORMAT(noticias.data, '%d/%m/%y') AS 'data' FROM noticias INNER JOIN usuarios ON usuarios.user_id = noticias.id_user WHERE noticias.titulo LIKE ? OR usuarios.user_name LIKE ? OR noticias.data LIKE ? ORDER BY noticias.id DESC";
-
-                            $busca_sql = "%$busca%";
-                            $stmt = mysqli_prepare($conexao, $sql);
-                            mysqli_stmt_bind_param($stmt, "sss", $busca_sql, $busca_sql, $busca_sql);
-                            mysqli_stmt_execute($stmt);
-                            $resultado = mysqli_stmt_get_result($stmt);
-                            $linhas = mysqli_num_rows($resultado);
-
-                            echo "<div id='table'>";
-                            echo    "<div id='headertable'>";
-                            echo        "<h3>Título</h3>";
-                            echo        "<h3>Autor</h3>";
-                            echo        "<h3>Data de publicação</h3>";
-                            echo        "<h3>Administrar</h3>";
                             echo    "</div>";
                             echo "<div class='tablelistra'></div>";
-                            echo    "<div id='bodytable'>";
-                            
-                            for($i=0; $i<$linhas; $i++){
-                                $amz = mysqli_fetch_array($resultado);
-                                
-                                echo    "<div id='listtable'>";
-                                echo        "<p>".$amz['titulo']."</p>";
-                                echo        "<p>".$amz['user_name']."</p>";
-                                echo        "<p>".$amz['data']."</p>";
-                                if($_SESSION['usuario']['permissoes']['gerenciar noticias']){
-                                    echo "<form action='gerenciarNoticias.php' method='POST'>";
-                                    echo "<button type='submit' name='enviar' id='buttonEdit'><i class='fa-solid fa-gear'></i></button>";
-                                    echo "<input readonly type='hidden' name='noticia_id' value='".$amz['id']."'>";
-                                    echo "</form>";
-                                }
-                                echo    "</div>";
-                                echo "<div class='tablelistra'></div>";
-                                }
-                            echo    "</div>";
-                            echo"</div>";
-                        ?>
+                            }
+                        echo    "</div>";
+                        echo"</div>";
+                    ?>
                 </div>
 
             </div>
