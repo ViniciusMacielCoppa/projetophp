@@ -1,3 +1,12 @@
+<?php 
+    $id_noticia = $_GET['id'];
+
+    if($id_noticia == null){
+        header("location: index.php");
+    }
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
