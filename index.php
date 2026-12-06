@@ -37,7 +37,7 @@
 
                 for($i=0; $i<$linhas; $i++){
                     $amz = mysqli_fetch_array($resultado);
-                    echo "<a href='google.com?id=".$amz['id']."'>";
+                    echo "<a href='noticias.php?id=".$amz['id']."'>";
                     echo    "<div class=cardnoticia>";
                     echo        "<img src='".$amz['topstory']."'>";
                     echo        "<h3>".$amz['titulo']."</h3>";
@@ -52,9 +52,16 @@
         </div>
 
     </main>
-
-    <footer>
-        <p><strong>ViniFS</strong>, 2026. Todos os direitos reservados.</p>
-    </footer>
+    <?php 
+        if($linhas > 2){
+            echo "<footer class='footerclass6'>";
+            echo    "<p><strong>ViniFS</strong>, 2026. Todos os direitos reservados.</p>";
+            echo"</footer>";
+        }else{
+            echo "<footer class='footerclass'>";
+            echo    "<p><strong>ViniFS</strong>, 2026. Todos os direitos reservados.</p>";
+            echo"</footer>";  
+        }
+    ?>
 </body>
 </html>
